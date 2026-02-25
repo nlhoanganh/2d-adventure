@@ -14,11 +14,15 @@ public class GamePanel extends JPanel implements Runnable {
     final int screenHeight = maxScreenRow * tileSize;
 
     Thread gameThread;
+    KeyHandler keyH;
 
     public GamePanel() {
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
         this.setBackground(Color.BLACK);
         this.setDoubleBuffered(true);
+        this.keyH = new KeyHandler();
+        this.addKeyListener(this.keyH);
+        this.setFocusable(true);
     }
 
     public void startGameThread() {
