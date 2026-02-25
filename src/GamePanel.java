@@ -16,6 +16,11 @@ public class GamePanel extends JPanel implements Runnable {
     Thread gameThread;
     KeyHandler keyH;
 
+    int x = 100;
+    int y = 100;
+    int speed = 1;
+
+
     public GamePanel() {
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
         this.setBackground(Color.BLACK);
@@ -32,16 +37,32 @@ public class GamePanel extends JPanel implements Runnable {
 
     @Override
     public void run() {
+        final int FPS = 60;
+        final float intervalTime = (float) 1000000000 /FPS;
+        float nextDrawTime = System.nanoTime() + intervalTime;
+
         while (this.gameThread != null) {
             // Update game data
-
+            this.update();
             // Paint the screen
             this.repaint();
         }
     }
 
+
+
     public void update(){
 
+
+        if (keyH.isDownPressed()) {
+            y += speed;
+        } else if (keyH.isLeftPressed()) {
+            x -= speed;
+        } else if (keyH.isRightPressed()) {
+            x += speed;
+        } else if (keyH.isUpPressed()) {
+            y -= speed;
+        }
     }
 
     public void paintComponent(Graphics g) {
@@ -49,7 +70,7 @@ public class GamePanel extends JPanel implements Runnable {
 
         Graphics2D g2d = (Graphics2D) g;
         g2d.setColor(Color.WHITE);
-        g2d.fillRect(100, 100, tileSize, tileSize);
+        g2d.fillRect(x, y, tileSize, tileSize);
 
         g2d.dispose();
     }

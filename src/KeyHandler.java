@@ -34,4 +34,20 @@ public class KeyHandler implements KeyListener {
             default -> System.out.println("Key is not bound: " + e.getKeyChar());
         }
     }
+
+    public boolean isUpPressed() {
+        return isUpPressed;
+    }
+
+    public boolean isDownPressed() {
+        return isDownPressed;
+    }
+
+    public boolean isLeftPressed() {
+        return isLeftPressed;
+    }
+
+    public boolean isRightPressed() {
+        return isRightPressed;
+    }
 }
